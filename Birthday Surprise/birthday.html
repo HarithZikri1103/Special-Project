@@ -1,0 +1,1050 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Birthday Surprise</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #160e19;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, #743b5d 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, #482a53 0%, transparent 40%),
+                linear-gradient(135deg, #160e19, #291628, #140e1c);
+            z-index: -2;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            color: #ffe6b5;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.2; transform: scale(0.7); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* PAGE SYSTEM */
+
+        .page {
+            min-height: 100vh;
+            width: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .page.active {
+            display: flex;
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* FIRST PAGE */
+
+        .welcome {
+            max-width: 750px;
+        }
+
+        .small-heading {
+            color: #f3c88d;
+            font-size: 12px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(45px, 8vw, 85px);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 span {
+            color: #f2c38c;
+            font-style: italic;
+        }
+
+        .welcome p {
+            color: #dfcbd7;
+            font-size: 15px;
+            line-height: 2;
+            max-width: 550px;
+            margin: 0 auto 40px;
+        }
+
+        .heart {
+            font-size: 42px;
+            color: #ffb6c8;
+            margin-bottom: 30px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .main-button {
+            border: 1px solid #eac18d;
+            padding: 16px 38px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #e8bd87, #b97971);
+            color: #281525;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 0 30px #e8bd8733;
+        }
+
+        .main-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 40px #e8bd8799;
+        }
+
+        .main-button2 {
+            border: 1px solid #eac18d;
+            padding: 16px 38px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #e8bd87, #b97971);
+            color: #281525;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 0 30px #e8bd8733;
+            position: relative;
+            top: -50px;
+            left: -500px;
+        }
+
+        .main-button2:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 40px #e8bd8799;
+        }
+
+        .hint {
+            margin-top: 25px;
+            font-size: 11px;
+            color: #bda7b8;
+            letter-spacing: 2px;
+        }
+
+        /* SECOND PAGE */
+
+        .celebration {
+            max-width: 800px;
+        }
+
+        .celebration .small-heading {
+            margin-bottom: 15px;
+        }
+
+        .celebration h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 8vw, 76px);
+            color: #f5d1a2;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .celebration h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-style: italic;
+            font-weight: 400;
+            color: #ffccd9;
+            margin-bottom: 30px;
+        }
+
+        /* CAKE */
+
+        .cake {
+            font-size: 100px;
+            margin: 10px 0 25px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px #ffb6c855);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* MESSAGE CARD */
+
+        .message-card {
+            max-width: 650px;
+            width: 100%;
+            padding: 35px;
+            margin: 10px auto 30px;
+            background: #ffffff0d;
+            border: 1px solid #f5d1a255;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 50px #00000033;
+        }
+
+        .message-card p {
+            color: #eee0e9;
+            font-size: 14px;
+            line-height: 2.2;
+            margin-bottom: 15px;
+        }
+
+        .message-card .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-style: italic;
+            color: #f5c998;
+            margin-top: 20px;
+        }
+
+        .flowers {
+            font-size: 32px;
+            letter-spacing: 10px;
+            margin: 20px 0;
+        }
+
+        .footer {
+            color: #c8aebe;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-top: 15px;
+        }
+
+        /* FLOATING HEARTS */
+
+        .floating-heart {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            animation: rise 6s linear forwards;
+            z-index: 10;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) rotate(0);
+                opacity: 0;
+            }
+            15% { opacity: 0.8; }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* CONFETTI */
+
+        #confetti {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        @media(max-width: 600px) {
+            .message-card {
+                padding: 25px 20px;
+            }
+
+            .message-card p {
+                font-size: 13px;
+            }
+
+            .celebration h2 {
+                font-size: 23px;
+            }
+
+            .cake {
+                font-size: 80px;
+            }
+        }
+            .photo-gallery {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                margin: 30px auto;
+            }
+
+            .photo-frame,
+            .photo-frame2 {
+                width: 180px;
+                height: 180px;
+                border-radius: 50%;
+                padding: 6px;
+                border: 2px solid #eac18d;
+                box-shadow: 0 0 30px #e8bd8755;
+                overflow: hidden;
+                flex-shrink: 0;
+            }
+
+            .photo-frame img,
+            .photo-frame2 img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+            }
+
+
+            /* Envelope container */
+            .envelope-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                min-height: 80vh;
+                text-align: center;
+            }
+
+            .envelope-container h2 {
+                color: #eac18d;
+                margin-bottom: 10px;
+            }
+
+            .envelope-container p {
+                color: #ffffff;
+                margin-bottom: 50px;
+            }
+
+            /* Envelope body */
+            .envelope {
+                position: relative;
+                width: 280px;
+                height: 180px;
+                cursor: pointer;
+                perspective: 1000px;
+            }
+
+            .envelope-back {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                background: #9d5263;
+                border-radius: 5px;
+            }
+
+            .envelope-front {
+                position: absolute;
+                inset: 0;
+                background: #b97971;
+                clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+                z-index: 3;
+            }
+
+            .envelope-flap {
+                position: absolute;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: #eac18d;
+                clip-path: polygon(0 0, 100% 0, 50% 60%);
+                transform-origin: top;
+                transition: transform 1s ease;
+                z-index: 4;
+            }
+
+            .envelope-letter {
+                position: absolute;
+                width: 85%;
+                height: 150px;
+                background: #fff3df;
+                left: 7.5%;
+                top: 10px;
+                border-radius: 5px;
+                text-align: center;
+                padding: 20px 10px;
+                box-sizing: border-box;
+                transition: transform 1.5s ease;
+                z-index: 2;
+            }
+
+            .envelope-letter h3 {
+                color: #783c50;
+                font-size: 15px;
+            }
+
+            /* Opening animation */
+            .envelope.open .envelope-flap {
+                transform: rotateX(180deg);
+                z-index: 1;
+            }
+
+            .envelope.open .envelope-letter {
+                transform: translateY(-130px);
+            }
+
+            /* BIRTHDAY CONTENT */
+            .birthday-content {
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                width: 100%;
+            }
+
+            .birthday-content.show {
+                display: flex;
+            }
+
+            /* GENERAL REVEAL: message and back button */
+            .reveal {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            .reveal.visible:not(.photo-card) {
+                animation: magicalReveal 1.2s ease forwards;
+            }
+
+            @keyframes magicalReveal {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* MAIN PHOTO AND MESSAGE LAYOUT */
+            .memory-layout {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(300px, 1.5fr) minmax(0, 1fr);
+                align-items: center;
+                gap: 25px;
+                width: 95%;
+                max-width: 1250px;
+                margin: 50px auto;
+            }
+
+            /* PHOTO SCATTER AREAS */
+            .photo-scatter {
+                position: relative;
+                width: 100%;
+                height: 650px;
+            }
+
+            /* PHOTO CARDS */
+            .photo-card {
+                position: absolute;
+                width: 180px;
+                height: 220px;
+                padding: 8px;
+                background: #fff8ed;
+                border-radius: 4px;
+                box-shadow: 0 12px 25px #00000066;
+                overflow: hidden;
+                transition: transform 0.4s ease, box-shadow 0.4s ease;
+            }
+
+            .photo-card img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            /* LEFT PHOTOS: individual positions and angles */
+            .left-photos .photo-card:nth-child(1) {
+                --tilt: -18deg;
+                top: 20px;
+                left: 5px;
+            }
+
+            .left-photos .photo-card:nth-child(2) {
+                --tilt: 15deg;
+                top: 210px;
+                left: 55px;
+            }
+
+            .left-photos .photo-card:nth-child(3) {
+                --tilt: -12deg;
+                top: 405px;
+                left: 0;
+            }
+
+            /* RIGHT PHOTOS: individual positions and angles */
+            .right-photos .photo-card:nth-child(1) {
+                --tilt: 20deg;
+                top: 25px;
+                right: 5px;
+            }
+
+            .right-photos .photo-card:nth-child(2) {
+                --tilt: -17deg;
+                top: 215px;
+                right: 50px;
+            }
+
+            .right-photos .photo-card:nth-child(3) {
+                --tilt: 14deg;
+                top: 410px;
+                right: 0;
+            }
+
+            /* PHOTO REVEAL: preserve each card's rotation */
+            .photo-card.reveal {
+                opacity: 0;
+                transform: translateY(50px) rotate(var(--tilt, 0deg));
+            }
+
+            .photo-card.reveal.visible {
+                animation: photoAppear 1s ease forwards;
+            }
+
+            @keyframes photoAppear {
+                from {
+                    opacity: 0;
+                    transform: translateY(50px) rotate(var(--tilt, 0deg));
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0) rotate(var(--tilt, 0deg));
+                }
+            }
+
+            /* HOVER EFFECT */
+            .photo-card:hover {
+                transform: scale(1.08) rotate(var(--tilt, 0deg));
+                z-index: 10;
+                box-shadow: 0 20px 35px #00000099;
+            }
+
+            /* CENTRE MESSAGE */
+            .message-center {
+                text-align: center;
+                color: #fff3df;
+                padding: 20px;
+            }
+
+            .message-center h1 {
+                color: #eac18d;
+                font-family: 'Playfair Display', serif;
+                font-size: 30px;
+                margin-bottom: 30px;
+            }
+
+            .message-center p {
+                color: #eee0e9;
+                font-family: 'Poppins', sans-serif;
+                font-size: 15px;
+                line-height: 2;
+                white-space: pre-line;
+            }
+
+            .message-center h2 {
+                color: #eac18d;
+                font-family: 'Playfair Display', serif;
+                margin-top: 30px;
+            }
+
+            /* BACK BUTTON: override the old off-centre positioning */
+            .main-button2 {
+                position: static;
+                top: auto;
+                left: auto;
+                margin: 20px auto 50px;
+                align-self: center;
+            }
+
+            /* MOBILE RESPONSIVENESS */
+            @media (max-width: 750px) {
+                .memory-layout {
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                    gap: 10px;
+                    width: 100%;
+                    margin: 25px auto;
+                }
+
+                .message-center {
+                    grid-column: 1 / -1;
+                    grid-row: 1;
+                    padding: 15px;
+                }
+
+                .message-center h1 {
+                    font-size: 24px;
+                }
+
+                .message-center p {
+                    font-size: 13px;
+                }
+
+                .photo-scatter {
+                    height: 480px;
+                }
+
+                .photo-card {
+                    width: 125px;
+                    height: 155px;
+                    padding: 6px;
+                }
+
+                .left-photos .photo-card:nth-child(1) {
+                    top: 10px;
+                    left: 0;
+                }
+
+                .left-photos .photo-card:nth-child(2) {
+                    top: 155px;
+                    left: 15px;
+                }
+
+                .left-photos .photo-card:nth-child(3) {
+                    top: 310px;
+                    left: 0;
+                }
+
+                .right-photos .photo-card:nth-child(1) {
+                    top: 10px;
+                    right: 0;
+                }
+
+                .right-photos .photo-card:nth-child(2) {
+                    top: 155px;
+                    right: 15px;
+                }
+
+                .right-photos .photo-card:nth-child(3) {
+                    top: 310px;
+                    right: 0;
+                }
+            }
+
+            @media (max-width: 380px) {
+                .photo-card {
+                    width: 110px;
+                    height: 140px;
+                }
+
+                .memory-layout {
+                    gap: 5px;
+                }
+            }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="background"></div>
+    <div class="stars" id="stars"></div>
+    <canvas id="confetti"></canvas>
+
+    <!-- PAGE 1: WELCOME -->
+
+    <section class="page active" id="page1">
+
+        <div class="welcome">
+
+            <div class="photo-gallery">
+
+                <div class="photo-frame">
+                    <img src="D:\Belajar Coding\Birthday Surprise\images\IMG_0808.jpg" alt="Mama">
+                </div>
+
+                <div class="photo-frame2">
+                    <img src="D:\Belajar Coding\Birthday Surprise\images\IMG_1373.jpg" alt="Baba">
+                </div>
+
+            </div>
+
+            <div class="heart">♥</div>
+
+            <div class="small-heading">
+                A Little Something From The Heart
+            </div>
+
+            <h1>
+                To My <span>Dearest</span><br>
+                Parents
+            </h1>
+
+            <p>
+                Some people make the world a better place
+                simply by being in it. For me, those people
+                are you. Today, I have prepared something
+                special, just for both of you.
+            </p>
+
+            <button class="main-button" onclick="openSurprise()">
+                OPEN YOUR SURPRISE ✨
+            </button>
+
+            <div class="hint">
+                MADE WITH LOVE, JUST FOR YOU
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 2: BIRTHDAY SURPRISE -->
+
+    <div class="page" id="page2">
+
+        <!-- Envelope section -->
+        <div class="envelope-container" id="envelopeContainer">
+
+            <h2>A Special Letter For You</h2>
+            <p>Click the envelope to open your surprise.</p>
+
+            <div class="envelope" onclick="openEnvelope()">
+
+                <div class="envelope-back"></div>
+
+                <div class="envelope-letter">
+                    <h3>To My Dearest Parents ❤️</h3>
+                </div>
+
+                <div class="envelope-flap"></div>
+
+                <div class="envelope-front"></div>
+
+            </div>
+
+        </div>
+
+        <!-- Birthday contents (initially hidden) -->     
+        
+<div class="birthday-content" id="birthdayContent">
+
+    
+<div class="memory-layout">
+
+    <!-- LEFT PHOTOS -->
+    <div class="photo-scatter left-photos">
+
+        <div class="photo-card reveal" data-delay="0">
+            <img src="D:\Belajar Coding\Birthday Surprise\images\1.jpg" alt="Family photo">
+        </div>
+
+        <div class="photo-card reveal" data-delay="700">
+            <img src="D:\Belajar Coding\Birthday Surprise\images\2.jpg" alt="Childhood photo">
+        </div>
+
+        <div class="photo-card reveal" data-delay="1400">
+            <img src="D:\Belajar Coding\Birthday Surprise\images\mama and harith.jpg">
+        </div>
+
+    </div>
+
+    <!-- CENTRE MESSAGE -->
+    <div class="message-center">
+
+        <h1 class="reveal" data-delay="2100">
+            Kepada Mama dan Baba ❤️
+        </h1>
+
+        <p class="reveal" data-delay="2600">
+            Kata-kata tidak dapat menggambarkan betapa bersyukur
+            dan gembiranya kami anak-anak dikurniakan mama dan baba.
+
+            Terima kasih untuk segala pengorbanan, penat lelah, 
+            sedih tawa yang telah dilalui sepanjang membesarkan kami anak-anak
+
+            Semoga diberikan umur yang panjang, sihat tubuh badan, dipermudahkan 
+            segala urusan dan kesejahteraan yang berterusan.
+
+            Everything we are today is because of both of you.
+            We love you both more than words can describe.
+        </p>
+
+        <h2 class="reveal" data-delay="3200">
+            With All My Love ❤️
+        </h2>
+
+    </div>
+
+    <!-- RIGHT PHOTOS -->
+    <div class="photo-scatter right-photos">
+
+        <div class="photo-card reveal" data-delay="350">
+            <img src="D:\Belajar Coding\Birthday Surprise\images\Family1.jpg" alt="Parents photo">
+        </div>
+
+        <div class="photo-card reveal" data-delay="1050">
+            <img src="D:\Belajar Coding\Birthday Surprise\images\Family2.JPG" alt="Family photo">
+        </div>
+
+        <div class="photo-card reveal" data-delay="1750">
+            <img src="D:\Belajar Coding\Birthday Surprise\images\4.jpg" alt="Family photo">
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- BACK BUTTON -->
+    <button class="main-button2 reveal" data-delay="3700"
+            onclick="goBack()">
+        ← BACK
+    </button>
+
+</div>
+
+
+
+    </div>
+
+    <script>
+
+        // CREATE BACKGROUND STARS
+
+        const stars = document.getElementById("stars");
+
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement("div");
+
+            star.className = "star";
+            star.textContent = "✦";
+
+            star.style.left = Math.random() * 100 + "%";
+            star.style.top = Math.random() * 100 + "%";
+            star.style.fontSize = (Math.random() * 10 + 5) + "px";
+            star.style.animationDelay = Math.random() * 3 + "s";
+
+            stars.appendChild(star);
+        }
+
+
+        // OPEN THE SURPRISE
+
+        function openSurprise() {
+
+            document.getElementById("page1").classList.remove("active");
+
+            document.getElementById("page2").classList.add("active");
+
+            launchConfetti();
+
+            startFloatingHearts();
+
+            window.scrollTo(0, 0);
+        }
+
+        function goBack() {
+
+            document.getElementById("page2").classList.remove("active");
+
+            document.getElementById("page1").classList.add("active");
+
+            window.scrollTo(0, 0);
+
+        }
+
+
+        // FLOATING HEART ANIMATION
+
+        function startFloatingHearts() {
+
+            const hearts = ["❤️", "💕", "💗", "💖", "✨"];
+
+            setInterval(() => {
+
+                const heart = document.createElement("div");
+
+                heart.className = "floating-heart";
+
+                heart.textContent =
+                    hearts[Math.floor(Math.random() * hearts.length)];
+
+                heart.style.left = Math.random() * 100 + "vw";
+
+                heart.style.fontSize =
+                    (Math.random() * 20 + 15) + "px";
+
+                heart.style.animationDuration =
+                    (Math.random() * 3 + 4) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 7000);
+
+            }, 500);
+        }
+
+
+        // CONFETTI ANIMATION
+
+        function launchConfetti() {
+
+            const canvas = document.getElementById("confetti");
+            const ctx = canvas.getContext("2d");
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const pieces = [];
+
+            for (let i = 0; i < 180; i++) {
+
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 4,
+                    speed: Math.random() * 4 + 2,
+                    color: [
+                        "#f5c998",
+                        "#ffb6c8",
+                        "#ffffff",
+                        "#d8a5df",
+                        "#fce7a5"
+                    ][Math.floor(Math.random() * 5)]
+                });
+
+            }
+
+            let frame = 0;
+
+            function animateConfetti() {
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                pieces.forEach(piece => {
+
+                    ctx.fillStyle = piece.color;
+
+                    ctx.fillRect(
+                        piece.x,
+                        piece.y,
+                        piece.size,
+                        piece.size
+                    );
+
+                    piece.y += piece.speed;
+
+                    if (piece.y > canvas.height) {
+                        piece.y = -20;
+                    }
+
+                });
+
+                frame++;
+
+                if (frame < 180) {
+                    requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            animateConfetti();
+        }
+
+        // KEEP CONFETTI CANVAS RESPONSIVE
+
+        window.addEventListener("resize", () => {
+
+            const canvas = document.getElementById("confetti");
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+        });
+
+
+        function openEnvelope() {
+
+        const envelope = document.querySelector(".envelope");
+        const envelopeContainer = document.getElementById("envelopeContainer");
+        const birthdayContent = document.getElementById("birthdayContent");
+
+        // Prevent clicking multiple times
+        if (envelope.classList.contains("open")) {
+            return;
+        }
+
+        // Open the envelope
+        envelope.classList.add("open");
+
+        // Wait for the letter animation
+        setTimeout(() => {
+
+            envelopeContainer.style.display = "none";
+
+            // Reveal birthday contents
+            birthdayContent.classList.add("show");
+
+            // Find all elements to reveal
+            const elements = birthdayContent.querySelectorAll(".reveal");
+
+            // Reveal them one by one
+            
+elements.forEach((element, index) => {
+
+    const delay = element.dataset.delay || index * 500;
+
+    setTimeout(() => {
+        element.classList.add("visible");
+    }, Number(delay));
+
+});
+
+
+        }, 1800);
+        }
+
+
+    </script>
+
+</body>
+</html>
